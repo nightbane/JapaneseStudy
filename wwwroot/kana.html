@@ -51,6 +51,37 @@
 
         #answer-form input { margin-bottom: 0.6rem; }
 
+        /* Compact layout while typing on a phone (set by kana.js).
+           Fits the page into the space above the on-screen keyboard. */
+        body.keyboard-open {
+            min-height: 0;
+            height: var(--vvh, 100dvh);
+            overflow: hidden;
+        }
+        body.keyboard-open .site-header,
+        body.keyboard-open .site-footer { display: none; }
+        body.keyboard-open .page {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem 1rem;
+        }
+        body.keyboard-open .status-bar { margin-bottom: 0.3rem; }
+        body.keyboard-open .progress { margin-bottom: 0.5rem; }
+        body.keyboard-open .flashcard {
+            min-height: 0;
+            padding: 0.4rem 1rem;
+            margin-bottom: 0.5rem;
+        }
+        body.keyboard-open .flashcard .kana {
+            font-size: clamp(2.5rem, calc(var(--vvh, 400px) * 0.2), 8rem);
+        }
+        body.keyboard-open .flashcard .answer {
+            min-height: 1.8rem;
+            font-size: 1.3rem;
+        }
+        body.keyboard-open .feedback { margin: 0 0 0.4rem; min-height: 1.3rem; }
+        body.keyboard-open #answer-form input { margin-bottom: 0.4rem; padding: 0.5rem 0.9rem; }
+
     </style>
 </head>
 <body>

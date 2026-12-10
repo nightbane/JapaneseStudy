@@ -205,10 +205,41 @@ function finishRound() {
    ------------------------------------------------------------------ */
 function show(name) {
     for (const [key, el] of Object.entries(screens)) el.classList.toggle('hidden', key !== name);
+    if (name !== 'drill') document.body.classList.remove('keyboard-open');
     window.scrollTo(0, 0);
 }
 
+/* ------------------------------------------------------------------
+   Phone keyboard handling
+   When the on-screen keyboard is up, the phone would scroll the page to
+   keep the input visible, pushing the kana off the top. Instead, while
+   the input has focus on a touch device, we switch to a compact layout
+   sized to the visible area (--vvh) so everything fits above the keyboard.
+   ------------------------------------------------------------------ */
+const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+function updateKeyboardLayout() {
+    const height = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--vvh', `${height}px`);
+
+    const typing = touchDevice
+        && document.activeElement === $('answer-input')
+        && !screens.drill.classList.contains('hidden');
+    document.body.classList.toggle('keyboard-open', typing);
+    if (typing) window.scrollTo(0, 0);
+}
+
 function init() {
+    const input = $('answer-input');
+    input.addEventListener('focus', updateKeyboardLayout);
+    input.addEventListener('blur', () => setTimeout(updateKeyboardLayout, 50));
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateKeyboardLayout);
+        window.visualViewport.addEventListener('scroll', () => {
+            if (document.body.classList.contains('keyboard-open')) window.scrollTo(0, 0);
+        });
+    }
+
     KanaSetup.buildGroupChips();
     KanaSetup.apply(settings);
     document.querySelectorAll('input[name="mode"]').forEach(r => r.checked = r.value === settings.mode);
