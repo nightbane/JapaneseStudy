@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c0392b">
+    <title>Kana Flashcards · Genki Study Tools</title>
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* ----- Page-specific styles for the kana flashcards ----- */
+        .setup-section { margin-bottom: 1.1rem; }
+        .setup-section:last-child { margin-bottom: 0; }
+        .setup-section h3 {
+            margin: 0 0 0.4rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+        }
+        .group-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .link-btn {
+            border: none;
+            background: none;
+            min-height: 0;
+            padding: 0 0 0 0.75rem;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+        .chip .jp { font-size: 1.05rem; }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+        .progress {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .progress > div {
+            height: 100%;
+            width: 0;
+            background: var(--accent);
+            transition: width 0.25s ease;
+        }
+
+        .flashcard {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 14rem;
+            text-align: center;
+            user-select: none;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+        .flashcard .kana {
+            font-family: var(--font-jp);
+            font-size: clamp(5rem, 28vw, 8rem);
+            line-height: 1.1;
+        }
+        .flashcard .script-label {
+            position: absolute;
+            top: 0.6rem;
+            left: 0.9rem;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+        .flashcard .answer {
+            min-height: 2.2rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+        .flashcard.correct { background: var(--good-soft); border-color: var(--good); }
+        .flashcard.correct .answer { color: var(--good); }
+        .flashcard.wrong { background: var(--bad-soft); border-color: var(--bad); }
+        .flashcard.wrong .answer { color: var(--bad); }
+        .flashcard.tappable { cursor: pointer; }
+
+        .feedback {
+            min-height: 1.5rem;
+            text-align: center;
+            margin: -0.25rem 0 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        #answer-form input { margin-bottom: 0.6rem; }
+
+        .score-big {
+            font-size: 2.6rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 0.25rem 0;
+        }
+        .missed-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.5rem 0 0;
+        }
+        .missed-list span {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.3rem 0.6rem;
+            background: var(--bad-soft);
+        }
+        .missed-list .jp { font-size: 1.3rem; margin-right: 0.3rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="home jp" href="index.html" aria-label="Home">元</a>
+        <h1>Kana Flashcards</h1>
+    </header>
+
+    <main class="page">
+
+        <!-- ========== Setup screen ========== -->
+        <section id="setup">
+            <div class="card">
+                <div class="setup-section">
+                    <h3>Script</h3>
+                    <div class="chips" id="script-chips">
+                        <label class="chip"><input type="radio" name="script" value="hiragana"><span>Hiragana <span class="jp">あ</span></span></label>
+                        <label class="chip"><input type="radio" name="script" value="katakana"><span>Katakana <span class="jp">ア</span></span></label>
+                        <label class="chip"><input type="radio" name="script" value="both"><span>Both</span></label>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="group-head">
+                        <h3>Basic</h3>
+                        <span>
+                            <button type="button" class="link-btn" data-select="basic" data-on="1">All</button>
+                            <button type="button" class="link-btn" data-select="basic" data-on="0">None</button>
+                        </span>
+                    </div>
+                    <div class="chips" id="chips-basic"></div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="group-head">
+                        <h3>Dakuten <span class="jp">゛゜</span></h3>
+                        <span>
+                            <button type="button" class="link-btn" data-select="dakuten" data-on="1">All</button>
+                            <button type="button" class="link-btn" data-select="dakuten" data-on="0">None</button>
+                        </span>
+                    </div>
+                    <div class="chips" id="chips-dakuten"></div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="group-head">
+                        <h3>Combinations <span class="jp">ゃゅょ</span></h3>
+                        <span>
+                            <button type="button" class="link-btn" data-select="combo" data-on="1">All</button>
+                            <button type="button" class="link-btn" data-select="combo" data-on="0">None</button>
+                        </span>
+                    </div>
+                    <div class="chips" id="chips-combo"></div>
+                </div>
+
+                <div class="setup-section" id="extended-section">
+                    <h3>Katakana extras</h3>
+                    <div class="chips" id="chips-extended"></div>
+                    <p class="small muted" style="margin:0.4rem 0 0">Sounds used for foreign words, like <span class="jp">ファ</span> (fa) and <span class="jp">ティ</span> (ti).</p>
+                </div>
+
+                <div class="setup-section">
+                    <h3>Mode</h3>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="mode" value="type"><span>Type answer</span></label>
+                        <label class="chip"><input type="radio" name="mode" value="flip"><span>Flip mode</span></label>
+                    </div>
+                    <p class="small muted" style="margin:0.4rem 0 0" id="mode-hint"></p>
+                </div>
+            </div>
+
+            <button type="button" class="btn-primary" id="start-btn" style="width:100%">Start</button>
+        </section>
+
+        <!-- ========== Drill screen ========== -->
+        <section id="drill" class="hidden">
+            <div class="status-bar">
+                <span id="count-label">1 / 10</span>
+                <span id="score-label" class="muted">✓ 0</span>
+                <button type="button" class="link-btn" id="quit-btn">End</button>
+            </div>
+            <div class="progress"><div id="progress-fill"></div></div>
+
+            <div class="card flashcard" id="flashcard">
+                <span class="script-label" id="script-label"></span>
+                <div class="kana" id="kana" lang="ja"></div>
+                <div class="answer" id="answer"></div>
+            </div>
+            <div class="feedback muted" id="feedback"></div>
+
+            <!-- Type mode controls -->
+            <form id="answer-form" autocomplete="off">
+                <input type="text" id="answer-input" placeholder="romaji"
+                       autocapitalize="off" autocorrect="off" spellcheck="false"
+                       enterkeyhint="go" aria-label="Your answer in romaji">
+                <div class="btn-row">
+                    <button type="button" id="dunno-btn">Show me</button>
+                    <button type="submit" class="btn-primary" id="check-btn">Check</button>
+                </div>
+            </form>
+
+            <!-- Flip mode controls -->
+            <div id="flip-controls" class="hidden">
+                <button type="button" class="btn-primary" id="reveal-btn" style="width:100%">Show answer</button>
+                <div class="btn-row hidden" id="grade-row">
+                    <button type="button" id="missed-btn">✗ Missed it</button>
+                    <button type="button" class="btn-primary" id="gotit-btn">✓ Got it</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Results screen ========== -->
+        <section id="results" class="hidden">
+            <div class="card">
+                <h2 style="text-align:center">Round complete!</h2>
+                <div class="score-big" id="final-score"></div>
+                <p class="muted" style="text-align:center;margin:0" id="final-detail"></p>
+            </div>
+            <div class="card" id="missed-card">
+                <h2>To review</h2>
+                <div class="missed-list" id="missed-list"></div>
+            </div>
+            <div class="btn-row" style="margin-bottom:0.5rem">
+                <button type="button" id="retry-missed-btn">Drill missed</button>
+                <button type="button" class="btn-primary" id="again-btn">New round</button>
+            </div>
+            <button type="button" id="settings-btn" style="width:100%">Change settings</button>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        Tip: on a computer, press <b>Enter</b> to check and again to go on.
+    </footer>
+
+    <script src="script/site.js"></script>
+    <script src="script/kana.js"></script>
+</body>
+</html>
