@@ -8,51 +8,6 @@
     <link rel="stylesheet" href="css/site.css">
     <style>
         /* ----- Page-specific styles for the kana flashcards ----- */
-        .setup-section { margin-bottom: 1.1rem; }
-        .setup-section:last-child { margin-bottom: 0; }
-        .setup-section h3 {
-            margin: 0 0 0.4rem;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--muted);
-        }
-        .group-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-        }
-        .link-btn {
-            border: none;
-            background: none;
-            min-height: 0;
-            padding: 0 0 0 0.75rem;
-            color: var(--accent);
-            font-size: 0.85rem;
-        }
-        .chip .jp { font-size: 1.05rem; }
-
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.75rem;
-            font-size: 0.95rem;
-        }
-        .progress {
-            height: 6px;
-            background: var(--border);
-            border-radius: 3px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-        }
-        .progress > div {
-            height: 100%;
-            width: 0;
-            background: var(--accent);
-            transition: width 0.25s ease;
-        }
-
         .flashcard {
             position: relative;
             display: flex;
@@ -96,25 +51,6 @@
 
         #answer-form input { margin-bottom: 0.6rem; }
 
-        .score-big {
-            font-size: 2.6rem;
-            font-weight: 700;
-            text-align: center;
-            margin: 0.25rem 0;
-        }
-        .missed-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin: 0.5rem 0 0;
-        }
-        .missed-list span {
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.3rem 0.6rem;
-            background: var(--bad-soft);
-        }
-        .missed-list .jp { font-size: 1.3rem; margin-right: 0.3rem; }
     </style>
 </head>
 <body>
@@ -251,6 +187,7 @@
     </footer>
 
     <script src="script/site.js"></script>
+    <script src="script/kana-data.js"></script>
     <script src="script/kana.js"></script>
 </body>
 </html>

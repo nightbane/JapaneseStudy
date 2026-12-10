@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c0392b">
+    <title>Draw Kana · Genki Study Tools</title>
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* ----- Page-specific styles for drawing kana ----- */
+        .prompt {
+            text-align: center;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .script-badge {
+            display: inline-block;
+            padding: 0.15rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .script-badge.hiragana { background: var(--accent); }
+        .script-badge.katakana { background: #2f6db5; }
+        .prompt .romaji {
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0.2rem 0 0;
+        }
+        .prompt .romaji .reveal {
+            font-family: var(--font-jp);
+            font-weight: 400;
+            color: var(--accent);
+        }
+        .prompt .note {
+            margin: 0.3rem 0 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* The drawing square: always white paper with black ink. */
+        .pad {
+            position: relative;
+            width: min(100%, 52vh, 480px);
+            aspect-ratio: 1;
+            margin: 0 auto 0.75rem;
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            container-type: inline-size;
+            touch-action: none;
+        }
+        /* Dashed centre guides, like practice paper */
+        .pad::before, .pad::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            border: 0 dashed #d9d4cc;
+        }
+        .pad::before { left: 50%; top: 0; bottom: 0; border-left-width: 1px; }
+        .pad::after  { top: 50%; left: 0; right: 0; border-top-width: 1px; }
+
+        .pad .reference {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R",
+                         "Klee One", "Hiragino Maru Gothic ProN", var(--font-jp);
+            font-size: 72cqw;
+            line-height: 1;
+            color: rgba(192, 57, 43, 0.35);
+            pointer-events: none;
+            user-select: none;
+        }
+        .pad .reference.two { font-size: 46cqw; }
+
+        .pad canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        #drill .btn-row { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="home jp" href="index.html" aria-label="Home">元</a>
+        <h1>Draw Kana</h1>
+    </header>
+
+    <main class="page">
+
+        <!-- ========== Setup screen ========== -->
+        <section id="setup">
+            <div class="card">
+                <div class="setup-section">
+                    <h3>Script</h3>
+                    <div class="chips">
+                        <label class="chip"><input type="radio" name="script" value="hiragana"><span>Hiragana <span class="jp">あ</span></span></label>
+                        <label class="chip"><input type="radio" name="script" value="katakana"><span>Katakana <span class="jp">ア</span></span></label>
+                        <label class="chip"><input type="radio" name="script" value="both"><span>Both</span></label>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="group-head">
+                        <h3>Basic</h3>
+                        <span>
+                            <button type="button" class="link-btn" data-select="basic" data-on="1">All</button>
+                            <button type="button" class="link-btn" data-select="basic" data-on="0">None</button>
+                        </span>
+                    </div>
+                    <div class="chips" id="chips-basic"></div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="group-head">
+                        <h3>Dakuten <span class="jp">゛゜</span></h3>
+                        <span>
+                            <button type="button" class="link-btn" data-select="dakuten" data-on="1">All</button>
+                            <button type="button" class="link-btn" data-select="dakuten" data-on="0">None</button>
+                        </span>
+                    </div>
+                    <div class="chips" id="chips-dakuten"></div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="group-head">
+                        <h3>Combinations <span class="jp">ゃゅょ</span></h3>
+                        <span>
+                            <button type="button" class="link-btn" data-select="combo" data-on="1">All</button>
+                            <button type="button" class="link-btn" data-select="combo" data-on="0">None</button>
+                        </span>
+                    </div>
+                    <div class="chips" id="chips-combo"></div>
+                </div>
+
+                <div class="setup-section" id="extended-section">
+                    <h3>Katakana extras</h3>
+                    <div class="chips" id="chips-extended"></div>
+                    <p class="small muted" style="margin:0.4rem 0 0">Sounds used for foreign words, like <span class="jp">ファ</span> (fa) and <span class="jp">ティ</span> (ti).</p>
+                </div>
+
+                <p class="small muted" style="margin:0">
+                    You'll see a sound and whether to write it in hiragana or katakana.
+                    Draw it in the square, then check it against the real character.
+                </p>
+            </div>
+
+            <button type="button" class="btn-primary" id="start-btn" style="width:100%">Start</button>
+        </section>
+
+        <!-- ========== Drill screen ========== -->
+        <section id="drill" class="hidden">
+            <div class="status-bar">
+                <span id="count-label">1 / 10</span>
+                <span id="score-label" class="muted">✓ 0</span>
+                <button type="button" class="link-btn" id="quit-btn">End</button>
+            </div>
+            <div class="progress"><div id="progress-fill"></div></div>
+
+            <div class="card prompt">
+                <span class="script-badge" id="script-badge">hiragana</span>
+                <div class="romaji"><span id="romaji"></span><span class="reveal" id="reveal" lang="ja"></span></div>
+                <p class="note hidden" id="note"></p>
+            </div>
+
+            <div class="pad" id="pad">
+                <div class="reference hidden" id="reference" lang="ja"></div>
+                <canvas id="canvas" aria-label="Drawing area"></canvas>
+            </div>
+
+            <!-- Before checking -->
+            <div id="draw-controls">
+                <div class="btn-row">
+                    <button type="button" id="undo-btn">↶ Undo</button>
+                    <button type="button" id="clear-btn">Clear</button>
+                </div>
+                <button type="button" class="btn-primary" id="check-btn" style="width:100%">Check</button>
+            </div>
+
+            <!-- After checking -->
+            <div id="grade-controls" class="hidden">
+                <div class="btn-row">
+                    <button type="button" id="overlay-btn">Hide overlay</button>
+                    <button type="button" id="retry-btn">Clear &amp; trace</button>
+                </div>
+                <div class="btn-row">
+                    <button type="button" id="missed-btn">✗ Not quite</button>
+                    <button type="button" class="btn-primary" id="gotit-btn">✓ Got it</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Results screen ========== -->
+        <section id="results" class="hidden">
+            <div class="card">
+                <h2 style="text-align:center">Round complete!</h2>
+                <div class="score-big" id="final-score"></div>
+                <p class="muted" style="text-align:center;margin:0" id="final-detail"></p>
+            </div>
+            <div class="card" id="missed-card">
+                <h2>To review</h2>
+                <div class="missed-list" id="missed-list"></div>
+            </div>
+            <div class="btn-row" style="margin-bottom:0.5rem">
+                <button type="button" id="retry-missed-btn">Drill missed</button>
+                <button type="button" class="btn-primary" id="again-btn">New round</button>
+            </div>
+            <button type="button" id="settings-btn" style="width:100%">Change settings</button>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        Tip: on a computer, <b>Enter</b> checks / marks "Got it", and <b>Ctrl+Z</b> undoes a stroke.
+    </footer>
+
+    <script src="script/site.js"></script>
+    <script src="script/kana-data.js"></script>
+    <script src="script/drawkana.js"></script>
+</body>
+</html>
