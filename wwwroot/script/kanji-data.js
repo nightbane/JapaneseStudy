@@ -249,8 +249,8 @@ const KANJI = [
         "radical": false,
         "displayChapter": 3,
         "strokes": 4,
-        "radicals": ["open mouth"],
-        "story": "A window with a coin slot: money, yen. Also means circle."
+        "radicals": ["open mouth", "one"],
+        "story": "An open mouth is always hungry, buy food with: money, yen. Also means circle."
     },
     {
         "name": "time",
@@ -773,7 +773,7 @@ const KANJI = [
         "displayChapter": 6,
         "strokes": 9,
         "radicals": ["ten", "open mouth", "yen sign"],
-        "story": "A warm hut with a cross (十) on its roof, down south."
+        "story": "When there are 10 hungry mouths and you need yen, go south."
     },
     {
         "name": "north",
@@ -834,7 +834,7 @@ const KANJI = [
         "radical": false,
         "displayChapter": 6,
         "strokes": 5,
-        "radicals": ["hand", "mouth"],
+        "radicals": ["na", "mouth"],
         "story": "A hand (ナ) bringing food to the mouth (口): most people eat with their right hand."
     },
     {
@@ -849,7 +849,7 @@ const KANJI = [
         "radical": false,
         "displayChapter": 6,
         "strokes": 5,
-        "radicals": ["hand", "craft"],
+        "radicals": ["na", "craft"],
         "story": "A hand (ナ) holding a craft tool (工): you steady the work with your left hand."
     },
     {
@@ -1019,7 +1019,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
-        "radical": true,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": [],
@@ -1210,7 +1210,7 @@ const KANJI = [
         "story": "A person (人) bending over with their mouth open in a big yawn."
     },
     {
-        "name": "hand",
+        "name": "na",
         "entity": "&#x30CA;",
         "kunyomi": [],
         "onyomi": [],
@@ -1220,7 +1220,7 @@ const KANJI = [
         "displayChapter": 6,
         "strokes": 2,
         "radicals": [],
-        "story": "A hand reaching in from the left. (Written like katakana ナ.)"
+        "story": "Katakana ナ."
     },
     {
         "name": "craft",
