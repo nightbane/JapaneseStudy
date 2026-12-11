@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c0392b">
+    <title>Why Learn Radicals? · Genki Study Tools</title>
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* ----- Page-specific styles for the radicals explainer ----- */
+        .page p { margin: 0 0 0.75rem; }
+        .page p:last-child { margin-bottom: 0; }
+
+        .word-picture {
+            display: block;
+            width: min(100%, 300px);
+            margin: 0.5rem auto 0.25rem;
+            color: var(--text);
+        }
+        .caption {
+            text-align: center;
+            font-style: italic;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .letters {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin: 0.5rem 0 0.75rem;
+        }
+        .letters span {
+            width: 2.6rem;
+            height: 2.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+        }
+
+        /* "part + part + part = kanji" rows */
+        .equation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            margin: 0.5rem 0 0.75rem;
+        }
+        .equation .tile { width: 4.6rem; }
+        .equation .op {
+            font-size: 1.3rem;
+            color: var(--muted);
+        }
+        .equation .tile.result { border-color: var(--accent); border-width: 2px; }
+
+        .reuse {
+            margin: 0.5rem 0 0;
+        }
+        .reuse + .reuse { margin-top: 1rem; }
+        .reuse .tile-grid { margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="home jp" href="index.html" aria-label="Home">元</a>
+        <h1>Why Learn Radicals?</h1>
+    </header>
+
+    <main class="page">
+        <p><a href="kanji.html">‹ Back to the kanji list</a></p>
+
+        <section class="card">
+            <h2>Imagine English without letters</h2>
+            <p>
+                Suppose nobody ever taught you the alphabet. Every word would be a
+                picture you had to memorize on its own. Your teacher might describe the
+                word <b>good</b> like this:
+            </p>
+
+            <svg class="word-picture" viewBox="0 0 280 120" role="img"
+                 aria-label="Four circles in a row. The first has a line hooking down, the last has a line going up.">
+                <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+                    <circle cx="40"  cy="65" r="24"/>
+                    <circle cx="105" cy="65" r="24"/>
+                    <circle cx="170" cy="65" r="24"/>
+                    <circle cx="235" cy="65" r="24"/>
+                    <path d="M64 50 V100 Q64 115 44 115 H28"/>
+                    <path d="M259 80 V12"/>
+                </g>
+            </svg>
+            <p class="caption">"Four circles in a row, with two extra lines."</p>
+
+            <p>
+                Now try remembering a few thousand words that way. <b>Look</b>, <b>book</b>
+                and <b>food</b> are <em>also</em> four-ish circles with some lines.
+                It doesn't work. Nobody can keep that many pictures straight.
+            </p>
+            <p>But you <em>do</em> know the alphabet, so you just see:</p>
+            <div class="letters" aria-label="g o o d"><span>g</span><span>o</span><span>o</span><span>d</span></div>
+            <p>
+                Four pieces you already know, in an order you can remember. Learning a
+                new word means learning a new <em>combination</em>, not a new picture.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Kanji work the same way</h2>
+            <p>
+                Learning kanji stroke by stroke is like learning <b>good</b> as "four circles
+                and two lines." Take <span class="jp">曜</span> from Genki chapter 4: that's
+                18 strokes to memorize as one picture.
+            </p>
+            <p>
+                But <span class="jp">曜</span> isn't 18 random strokes. It's three parts,
+                called <b>radicals</b>, and once you know them it's just a short combination:
+            </p>
+            <div class="equation" data-parts="sun,feathers,old bird" data-result="weekday"></div>
+            <p>
+                Add a story to tie the parts together: <em>every day of the week the old
+                bird flaps its feathers to greet the sun.</em> Now you can remember
+                <span class="jp">曜</span>, and you can write it.
+            </p>
+            <div class="equation" data-parts="sun,temple" data-result="time"></div>
+            <div class="equation" data-parts="tree,sun" data-result="east"></div>
+        </section>
+
+        <section class="card">
+            <h2>The payoff: parts get reused</h2>
+            <p>
+                Letters show up in word after word, and radicals show up in kanji after kanji.
+                Every radical you learn makes the next kanji easier. Even in just
+                these first few chapters:
+            </p>
+            <div class="reuse" data-reuse="sun"></div>
+            <div class="reuse" data-reuse="person"></div>
+            <div class="reuse" data-reuse="legs"></div>
+            <p style="margin-top:0.75rem">
+                By the time you reach a few hundred kanji, most new ones are made from parts
+                you've already met. Learning a new kanji becomes learning a new combination.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>How to use this site</h2>
+            <ul style="margin:0;padding-left:1.2rem">
+                <li>Open a kanji and look at its <b>Parts</b> first. Tap any part you don't know yet.</li>
+                <li>Read the <b>memory story</b>. It's there to help you remember the order of the parts.</li>
+                <li>Picture the story while you write the kanji, part by part.</li>
+                <li>
+                    The dashed <b>extra parts</b> on each chapter list are radicals that chapter's
+                    kanji need, even when Genki doesn't teach them yet.
+                </li>
+            </ul>
+            <p class="small muted" style="margin-top:0.75rem">
+                A note on names: the part names here (like "old bird" or "top hat") are
+                nicknames picked to make good stories, not official radical names. Some
+                breakdowns are simplified to keep the stories easy.
+            </p>
+        </section>
+
+        <p><a href="kanji.html">‹ Back to the kanji list</a></p>
+    </main>
+
+    <footer class="site-footer">
+        Kanji order follows Genki. Memory stories and part names are this site's own.
+    </footer>
+
+    <script src="script/site.js"></script>
+    <script src="script/kanji-data.js"></script>
+    <script>
+        'use strict';
+        // Fill in the example tiles from the kanji data so names and links stay in sync.
+        function tile(entry, extraClass = '') {
+            const a = document.createElement('a');
+            a.className = 'tile ' + extraClass;
+            a.href = KanjiData.detailUrl(entry);
+            a.innerHTML = '<span class="glyph" lang="ja"></span><span class="label"></span>';
+            a.querySelector('.glyph').textContent = KanjiData.char(entry);
+            a.querySelector('.label').textContent = entry.name;
+            return a;
+        }
+        function op(text) {
+            const s = document.createElement('span');
+            s.className = 'op';
+            s.textContent = text;
+            return s;
+        }
+
+        document.querySelectorAll('.equation').forEach(el => {
+            el.dataset.parts.split(',').forEach((name, i) => {
+                if (i) el.appendChild(op('+'));
+                el.appendChild(tile(KanjiData.byName(name)));
+            });
+            el.appendChild(op('='));
+            el.appendChild(tile(KanjiData.byName(el.dataset.result), 'result'));
+        });
+
+        document.querySelectorAll('.reuse').forEach(el => {
+            const part = KanjiData.byName(el.dataset.reuse);
+            const users = KanjiData.usedIn(part);
+            const label = document.createElement('div');
+            label.innerHTML = '<b class="jp"></b> <span></span> is used in:';
+            label.children[0].textContent = KanjiData.char(part);
+            label.children[1].textContent = `(${part.name})`;
+            const grid = document.createElement('div');
+            grid.className = 'tile-grid';
+            users.forEach(u => grid.appendChild(tile(u)));
+            el.append(label, grid);
+        });
+    </script>
+</body>
+</html>
