@@ -81,7 +81,7 @@ const KANJI = [
         "radical": false,
         "displayChapter": 3,
         "strokes": 5,
-        "radicals": ["box", "legs"],
+        "radicals": ["mouth", "legs"],
         "story": "A box (囗) with legs (儿) inside: a table with four legs, packed in a box."
     },
     {
@@ -801,7 +801,7 @@ const KANJI = [
         ],
         "genkiChapter": 6,
         "radical": false,
-        "displayChapter": 4,
+        "displayChapter": 3,
         "strokes": 3,
         "radicals": [],
         "story": "An open mouth."
@@ -966,7 +966,7 @@ const KANJI = [
         "radical": false,
         "displayChapter": 6,
         "strokes": 8,
-        "radicals": ["box", "jewel"],
+        "radicals": ["mouth", "jewel"],
         "story": "A jewel (玉) inside a box (囗): a country guards its treasure inside its borders."
     },
     {
@@ -1011,19 +1011,6 @@ const KANJI = [
         "strokes": 3,
         "radicals": ["drop"],
         "story": "A hand with a dot where the pulse is, about an inch from the wrist."
-    },
-    {
-        "name": "box",
-        "entity": "&#x56D7;",
-        "kunyomi": [],
-        "onyomi": [],
-        "words": [],
-        "genkiChapter": null,
-        "radical": false,
-        "displayChapter": 3,
-        "strokes": 3,
-        "radicals": [],
-        "story": "An empty box. Bigger than 口 (mouth) and always wraps around something."
     },
     {
         "name": "legs",
