@@ -328,8 +328,8 @@ const KANJI = [
         "genkiChapter": 4,
         "displayChapter": 4,
         "strokes": 4,
-        "radicals": [],
-        "story": "A campfire with sparks flying off both sides."
+        "radicals": ["person", "drop"],
+        "story": "It's a person on fire."
     },
     {
         "name": "water",
@@ -387,7 +387,7 @@ const KANJI = [
         "genkiChapter": 4,
         "displayChapter": 3,
         "strokes": 3,
-        "radicals": [],
+        "radicals": ["ten", "one"],
         "story": "A sprout (十) poking up out of the ground (一)."
     },
     {
@@ -446,7 +446,7 @@ const KANJI = [
         "genkiChapter": 4,
         "displayChapter": 4,
         "strokes": 4,
-        "radicals": [],
+        "radicals": ["mouth"],
         "story": "A line straight through the middle of a box."
     },
     {
@@ -461,7 +461,19 @@ const KANJI = [
         "genkiChapter": 4,
         "displayChapter": 4,
         "strokes": 5,
-        "radicals": [],
+        "radicals": ["drop", "ten", "one"],
+        "story": "A line cutting something straight down the middle: half."
+    },
+    {
+        "name": "pi",
+        "entity": "&#x3C0;",
+        "kunyomi": [],
+        "onyomi": [],
+        "words": [],
+        "genkiChapter": null,
+        "displayChapter": 5,
+        "strokes": 3,
+        "radicals": ["one", "legs"],
         "story": "A line cutting something straight down the middle: half."
     },
     {
@@ -505,7 +517,7 @@ const KANJI = [
         "genkiChapter": 5,
         "displayChapter": 5,
         "strokes": 4,
-        "radicals": ["two", "legs"],
+        "radicals": ["one", "pi"],
         "story": "Two (二) on legs (儿): back up on your own two legs, feeling like your original self again (元気)."
     },
     {
@@ -548,7 +560,7 @@ const KANJI = [
         "genkiChapter": 5,
         "displayChapter": 5,
         "strokes": 7,
-        "radicals": ["grain", "elbow"],
+        "radicals": ["grain", "mu"],
         "story": "Grain (禾) and an elbow (厶): I'm guarding my grain with my elbow. It's mine, it's private!"
     },
     {
@@ -564,7 +576,7 @@ const KANJI = [
         "genkiChapter": 5,
         "displayChapter": 5,
         "strokes": 4,
-        "radicals": ["person", "one"],
+        "radicals": ["person", "ra"],
         "story": "A person (人) roof over one (一) and a zigzag: get under the roof right now, there's lightning!"
     },
     {
@@ -579,7 +591,7 @@ const KANJI = [
         "genkiChapter": 5,
         "displayChapter": 5,
         "strokes": 5,
-        "radicals": [],
+        "radicals": ["mouth", "ten"],
         "story": "A rice field divided into four paddies."
     },
     {
@@ -697,7 +709,7 @@ const KANJI = [
         "genkiChapter": 6,
         "displayChapter": 6,
         "strokes": 6,
-        "radicals": [],
+        "radicals": ["pi", "mouth"],
         "story": "A bird settling into its nest as the sun sets in the west."
     },
     {
@@ -711,7 +723,7 @@ const KANJI = [
         "genkiChapter": 6,
         "displayChapter": 6,
         "strokes": 9,
-        "radicals": [],
+        "radicals": ["ten", ""],
         "story": "A warm hut with a cross (十) on its roof, down south."
     },
     {
@@ -814,7 +826,7 @@ const KANJI = [
         "genkiChapter": 6,
         "displayChapter": 6,
         "strokes": 6,
-        "radicals": ["cow", "legs"],
+        "radicals": ["pi", "ten", "drop"],
         "story": "A cow (牛) on legs (儿), running out ahead of the herd."
     },
     {
@@ -877,7 +889,7 @@ const KANJI = [
         "genkiChapter": 6,
         "displayChapter": 6,
         "strokes": 5,
-        "radicals": ["evening", "magic wand"],
+        "radicals": ["evening", "to"],
         "story": "Evening (夕) and a magic wand (卜): the fortune teller sets up outside in the evening."
     },
     {
@@ -907,7 +919,7 @@ const KANJI = [
         "genkiChapter": 9,
         "displayChapter": 3,
         "strokes": 5,
-        "radicals": ["slash", "sun"],
+        "radicals": ["drop", "sun"],
         "story": "A single ray (丿) of sunlight on the sun (日): so bright it looks white."
     },
     {
@@ -933,7 +945,7 @@ const KANJI = [
         "genkiChapter": null,
         "displayChapter": 3,
         "strokes": 3,
-        "radicals": [],
+        "radicals": ["drop"],
         "story": "A hand with a dot where the pulse is, about an inch from the wrist."
     },
     {
@@ -993,7 +1005,7 @@ const KANJI = [
         "genkiChapter": null,
         "displayChapter": 4,
         "strokes": 4,
-        "radicals": [],
+        "radicals": ["drop"],
         "story": "Heaven, earth and people (three lines) joined by the king (the line through the middle)."
     },
     {
@@ -1053,12 +1065,12 @@ const KANJI = [
         "genkiChapter": null,
         "displayChapter": 5,
         "strokes": 5,
-        "radicals": [],
+        "radicals": ["tree", "one"],
         "story": "A rice plant (木) with its head drooping (丿) under the weight of grain."
     },
     {
-        "name": "elbow",
-        "entity": "&#x53B6;",
+        "name": "mu",
+        "entity": "&#12512;",
         "kunyomi": [],
         "onyomi": [],
         "words": [],
@@ -1066,7 +1078,7 @@ const KANJI = [
         "displayChapter": 5,
         "strokes": 2,
         "radicals": [],
-        "story": "An arm bent at the elbow."
+        "story": "Katakan character mu."
     },
     {
         "name": "power",
@@ -1103,7 +1115,7 @@ const KANJI = [
         "genkiChapter": null,
         "displayChapter": 5,
         "strokes": 7,
-        "radicals": [],
+        "radicals": ["drop", "sun"],
         "story": "A good bowl of food, with a dot on top for a garnish."
     },
     {
@@ -1115,7 +1127,7 @@ const KANJI = [
         "genkiChapter": null,
         "displayChapter": 5,
         "strokes": 4,
-        "radicals": [],
+        "radicals": ["person"],
         "story": "A person (人) bending over with their mouth open in a big yawn."
     },
     {
@@ -1218,8 +1230,8 @@ const KANJI = [
         "story": "A moon (月) only half up: evening."
     },
     {
-        "name": "magic wand",
-        "entity": "&#x535C;",
+        "name": "to",
+        "entity": "&#x30C8;",
         "kunyomi": ["うらな.う"],
         "onyomi": ["ボク"],
         "words": [],
@@ -1227,7 +1239,7 @@ const KANJI = [
         "displayChapter": 6,
         "strokes": 2,
         "radicals": [],
-        "story": "A fortune teller's magic wand."
+        "story": "Katakan ト."
     },
     {
         "name": "jewel",
@@ -1248,7 +1260,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
-        "displayChapter": 6,
+        "displayChapter": 3,
         "strokes": 1,
         "radicals": [],
         "story": "A single drop."
