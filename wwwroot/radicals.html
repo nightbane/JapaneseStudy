@@ -153,8 +153,9 @@
                 <li>Read the <b>memory story</b>. It's there to help you remember the order of the parts.</li>
                 <li>Picture the story while you write the kanji, part by part.</li>
                 <li>
-                    The dashed <b>extra parts</b> on each chapter list are radicals that chapter's
-                    kanji need, even when Genki doesn't teach them yet.
+                    The <b>extra parts</b> on each chapter list are pieces that chapter's kanji
+                    need, even when Genki doesn't teach them yet. Dashed ones are radicals only,
+                    not kanji. Real kanji have a link to their stroke order.
                 </li>
             </ul>
             <p class="small muted" style="margin-top:0.75rem">
@@ -178,7 +179,7 @@
         // Fill in the example tiles from the kanji data so names and links stay in sync.
         function tile(entry, extraClass = '') {
             const a = document.createElement('a');
-            a.className = 'tile ' + extraClass;
+            a.className = 'tile ' + extraClass + (entry.radical ? ' part' : '');
             a.href = KanjiData.detailUrl(entry);
             a.innerHTML = '<span class="glyph" lang="ja"></span><span class="label"></span>';
             a.querySelector('.glyph').textContent = KanjiData.char(entry);

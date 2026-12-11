@@ -7,6 +7,8 @@
 //   onyomi         Chinese-derived readings in katakana.
 //   words          Genki vocabulary using it: { word, reading, meaning }.
 //   genkiChapter   Chapter Genki teaches it in, or null if Genki doesn't teach it.
+//   radical        true = radical only (a building block, not a real kanji).
+//                  false with no genkiChapter = a real kanji you just haven't learned yet.
 //   displayChapter First chapter it appears on this site (earlier if it's needed as a part).
 //   strokes        Stroke count.
 //   radicals       Names of the parts it's built from (empty for basic building blocks).
@@ -25,6 +27,7 @@ const KANJI = [
             {"word": "一年生", "reading": "いちねんせい", "meaning": "first-year student"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 1,
         "radicals": [],
@@ -41,6 +44,7 @@ const KANJI = [
             {"word": "二年生", "reading": "にねんせい", "meaning": "second-year student"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -57,6 +61,7 @@ const KANJI = [
             {"word": "三月", "reading": "さんがつ", "meaning": "March"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": [],
@@ -73,6 +78,7 @@ const KANJI = [
             {"word": "四月", "reading": "しがつ", "meaning": "April"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 5,
         "radicals": ["box", "legs"],
@@ -89,6 +95,7 @@ const KANJI = [
             {"word": "五分", "reading": "ごふん", "meaning": "five minutes"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 4,
         "radicals": [],
@@ -105,6 +112,7 @@ const KANJI = [
             {"word": "六百", "reading": "ろっぴゃく", "meaning": "six hundred"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 4,
         "radicals": ["top hat", "eight"],
@@ -121,6 +129,7 @@ const KANJI = [
             {"word": "七月", "reading": "しちがつ", "meaning": "July"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -137,6 +146,7 @@ const KANJI = [
             {"word": "八百", "reading": "はっぴゃく", "meaning": "eight hundred"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -153,6 +163,7 @@ const KANJI = [
             {"word": "九月", "reading": "くがつ", "meaning": "September"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -169,6 +180,7 @@ const KANJI = [
             {"word": "十分", "reading": "じゅっぷん", "meaning": "ten minutes"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -185,6 +197,7 @@ const KANJI = [
             {"word": "百円", "reading": "ひゃくえん", "meaning": "100 yen"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 6,
         "radicals": ["one", "white"],
@@ -201,6 +214,7 @@ const KANJI = [
             {"word": "千円", "reading": "せんえん", "meaning": "1,000 yen"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": ["slash", "ten"],
@@ -216,6 +230,7 @@ const KANJI = [
             {"word": "一万円", "reading": "いちまんえん", "meaning": "10,000 yen"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": [],
@@ -231,9 +246,10 @@ const KANJI = [
             {"word": "百円", "reading": "ひゃくえん", "meaning": "100 yen"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 4,
-        "radicals": [],
+        "radicals": ["open mouth"],
         "story": "A window with a coin slot: money, yen. Also means circle."
     },
     {
@@ -247,6 +263,7 @@ const KANJI = [
             {"word": "時々", "reading": "ときどき", "meaning": "sometimes"}
         ],
         "genkiChapter": 3,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 10,
         "radicals": ["sun", "temple"],
@@ -264,6 +281,7 @@ const KANJI = [
             {"word": "今日", "reading": "きょう", "meaning": "today"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 4,
         "radicals": [],
@@ -280,6 +298,7 @@ const KANJI = [
             {"word": "日本人", "reading": "にほんじん", "meaning": "Japanese person"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 5,
         "radicals": ["tree", "one"],
@@ -296,6 +315,7 @@ const KANJI = [
             {"word": "女の人", "reading": "おんなのひと", "meaning": "woman"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 2,
         "radicals": [],
@@ -312,6 +332,7 @@ const KANJI = [
             {"word": "今月", "reading": "こんげつ", "meaning": "this month"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 4,
         "radicals": [],
@@ -326,6 +347,7 @@ const KANJI = [
             {"word": "火曜日", "reading": "かようび", "meaning": "Tuesday"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 4,
         "radicals": ["person", "drop"],
@@ -341,6 +363,7 @@ const KANJI = [
             {"word": "水", "reading": "みず", "meaning": "water"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 4,
         "radicals": [],
@@ -356,6 +379,7 @@ const KANJI = [
             {"word": "木", "reading": "き", "meaning": "tree"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 4,
         "radicals": [],
@@ -371,6 +395,7 @@ const KANJI = [
             {"word": "お金", "reading": "おかね", "meaning": "money"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 8,
         "radicals": ["person", "king"],
@@ -385,6 +410,7 @@ const KANJI = [
             {"word": "土曜日", "reading": "どようび", "meaning": "Saturday"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": ["ten", "one"],
@@ -400,6 +426,7 @@ const KANJI = [
             {"word": "何曜日", "reading": "なんようび", "meaning": "what day of the week"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 18,
         "radicals": ["sun", "feathers", "old bird"],
@@ -414,6 +441,7 @@ const KANJI = [
             {"word": "上", "reading": "うえ", "meaning": "on; above"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 3,
         "radicals": [],
@@ -429,6 +457,7 @@ const KANJI = [
             {"word": "下さい", "reading": "ください", "meaning": "please give me"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 3,
         "radicals": [],
@@ -444,6 +473,7 @@ const KANJI = [
             {"word": "中国", "reading": "ちゅうごく", "meaning": "China"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 4,
         "radicals": ["mouth"],
@@ -459,6 +489,7 @@ const KANJI = [
             {"word": "三時半", "reading": "さんじはん", "meaning": "half past three"}
         ],
         "genkiChapter": 4,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 5,
         "radicals": ["drop", "ten", "one"],
@@ -471,6 +502,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 5,
         "strokes": 3,
         "radicals": ["one", "legs"],
@@ -487,6 +519,7 @@ const KANJI = [
             {"word": "山田さん", "reading": "やまださん", "meaning": "Mr./Ms. Yamada"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 3,
         "radicals": [],
@@ -501,6 +534,7 @@ const KANJI = [
             {"word": "川", "reading": "かわ", "meaning": "river"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 3,
         "radicals": [],
@@ -515,6 +549,7 @@ const KANJI = [
             {"word": "元気", "reading": "げんき", "meaning": "healthy; energetic"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 4,
         "radicals": ["one", "pi"],
@@ -530,6 +565,7 @@ const KANJI = [
             {"word": "天気", "reading": "てんき", "meaning": "weather"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 6,
         "radicals": ["steam", "x"],
@@ -544,6 +580,7 @@ const KANJI = [
             {"word": "天気", "reading": "てんき", "meaning": "weather"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 4,
         "radicals": ["one", "big"],
@@ -558,6 +595,7 @@ const KANJI = [
             {"word": "私", "reading": "わたし", "meaning": "I"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 7,
         "radicals": ["grain", "mu"],
@@ -574,6 +612,7 @@ const KANJI = [
             {"word": "今晩", "reading": "こんばん", "meaning": "tonight"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 4,
         "radicals": ["person", "ra"],
@@ -589,6 +628,7 @@ const KANJI = [
             {"word": "山田さん", "reading": "やまださん", "meaning": "Mr./Ms. Yamada"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 5,
         "radicals": ["mouth", "ten"],
@@ -604,6 +644,7 @@ const KANJI = [
             {"word": "女の子", "reading": "おんなのこ", "meaning": "girl"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 3,
         "radicals": [],
@@ -619,6 +660,7 @@ const KANJI = [
             {"word": "男の子", "reading": "おとこのこ", "meaning": "boy"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 7,
         "radicals": ["rice field", "power"],
@@ -633,6 +675,7 @@ const KANJI = [
             {"word": "見る", "reading": "みる", "meaning": "to see; to watch"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 7,
         "radicals": ["eye", "legs"],
@@ -648,6 +691,7 @@ const KANJI = [
             {"word": "銀行", "reading": "ぎんこう", "meaning": "bank"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 6,
         "radicals": [],
@@ -663,6 +707,7 @@ const KANJI = [
             {"word": "食べ物", "reading": "たべもの", "meaning": "food"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 9,
         "radicals": ["person", "good"],
@@ -678,6 +723,7 @@ const KANJI = [
             {"word": "飲み物", "reading": "のみもの", "meaning": "drink; beverage"}
         ],
         "genkiChapter": 5,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 12,
         "radicals": ["eat", "yawn"],
@@ -693,6 +739,7 @@ const KANJI = [
             {"word": "東京", "reading": "とうきょう", "meaning": "Tokyo"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 8,
         "radicals": ["tree", "sun"],
@@ -707,6 +754,7 @@ const KANJI = [
             {"word": "西", "reading": "にし", "meaning": "west"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 6,
         "radicals": ["pi", "mouth"],
@@ -721,9 +769,10 @@ const KANJI = [
             {"word": "南", "reading": "みなみ", "meaning": "south"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 9,
-        "radicals": ["ten", ""],
+        "radicals": ["ten", "open mouth", "yen sign"],
         "story": "A warm hut with a cross (十) on its roof, down south."
     },
     {
@@ -735,6 +784,7 @@ const KANJI = [
             {"word": "北", "reading": "きた", "meaning": "north"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": [],
@@ -750,7 +800,8 @@ const KANJI = [
             {"word": "出口", "reading": "でぐち", "meaning": "exit"}
         ],
         "genkiChapter": 6,
-        "displayChapter": 6,
+        "radical": false,
+        "displayChapter": 4,
         "strokes": 3,
         "radicals": [],
         "story": "An open mouth."
@@ -765,6 +816,7 @@ const KANJI = [
             {"word": "出口", "reading": "でぐち", "meaning": "exit"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": ["mountain", "mountain"],
@@ -779,6 +831,7 @@ const KANJI = [
             {"word": "右", "reading": "みぎ", "meaning": "right"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": ["hand", "mouth"],
@@ -793,6 +846,7 @@ const KANJI = [
             {"word": "左", "reading": "ひだり", "meaning": "left"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": ["hand", "craft"],
@@ -809,6 +863,7 @@ const KANJI = [
             {"word": "十分", "reading": "じゅっぷん", "meaning": "ten minutes"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 4,
         "radicals": ["eight", "sword"],
@@ -824,6 +879,7 @@ const KANJI = [
             {"word": "先週", "reading": "せんしゅう", "meaning": "last week"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 6,
         "radicals": ["pi", "ten", "drop"],
@@ -840,6 +896,7 @@ const KANJI = [
             {"word": "一年生", "reading": "いちねんせい", "meaning": "first-year student"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": ["cow", "one"],
@@ -855,6 +912,7 @@ const KANJI = [
             {"word": "大学", "reading": "だいがく", "meaning": "college; university"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 3,
         "radicals": ["one", "person"],
@@ -871,6 +929,7 @@ const KANJI = [
             {"word": "留学生", "reading": "りゅうがくせい", "meaning": "international student"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 8,
         "radicals": ["sparkle", "crown", "child"],
@@ -887,6 +946,7 @@ const KANJI = [
             {"word": "外国人", "reading": "がいこくじん", "meaning": "foreigner"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": ["evening", "to"],
@@ -903,6 +963,7 @@ const KANJI = [
             {"word": "外国", "reading": "がいこく", "meaning": "foreign country"}
         ],
         "genkiChapter": 6,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 8,
         "radicals": ["box", "jewel"],
@@ -917,6 +978,7 @@ const KANJI = [
             {"word": "白い", "reading": "しろい", "meaning": "white"}
         ],
         "genkiChapter": 9,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 5,
         "radicals": ["drop", "sun"],
@@ -931,6 +993,7 @@ const KANJI = [
             {"word": "お寺", "reading": "おてら", "meaning": "temple"}
         ],
         "genkiChapter": 15,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 6,
         "radicals": ["soil", "inch"],
@@ -943,6 +1006,7 @@ const KANJI = [
         "onyomi": ["スン"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": ["drop"],
@@ -955,6 +1019,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 3,
         "strokes": 3,
         "radicals": [],
@@ -967,6 +1032,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -979,6 +1045,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 3,
         "strokes": 2,
         "radicals": [],
@@ -991,6 +1058,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 3,
         "strokes": 1,
         "radicals": [],
@@ -1003,6 +1071,7 @@ const KANJI = [
         "onyomi": ["オウ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 4,
         "radicals": ["drop"],
@@ -1015,6 +1084,7 @@ const KANJI = [
         "onyomi": ["ウ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 4,
         "strokes": 6,
         "radicals": [],
@@ -1027,6 +1097,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 4,
         "strokes": 8,
         "radicals": [],
@@ -1039,6 +1110,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 5,
         "strokes": 4,
         "radicals": [],
@@ -1051,6 +1123,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 5,
         "strokes": 2,
         "radicals": [],
@@ -1063,6 +1136,7 @@ const KANJI = [
         "onyomi": ["カ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 5,
         "radicals": ["tree", "one"],
@@ -1075,6 +1149,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 5,
         "strokes": 2,
         "radicals": [],
@@ -1087,6 +1162,7 @@ const KANJI = [
         "onyomi": ["リョク", "リキ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 2,
         "radicals": [],
@@ -1101,6 +1177,7 @@ const KANJI = [
             {"word": "目", "reading": "め", "meaning": "eye"}
         ],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 5,
         "radicals": [],
@@ -1113,6 +1190,7 @@ const KANJI = [
         "onyomi": ["リョウ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 7,
         "radicals": ["drop", "sun"],
@@ -1125,6 +1203,7 @@ const KANJI = [
         "onyomi": ["ケツ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 5,
         "strokes": 4,
         "radicals": ["person"],
@@ -1137,6 +1216,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 6,
         "strokes": 2,
         "radicals": [],
@@ -1149,6 +1229,7 @@ const KANJI = [
         "onyomi": ["コウ", "ク"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 3,
         "radicals": [],
@@ -1161,6 +1242,7 @@ const KANJI = [
         "onyomi": ["トウ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 2,
         "radicals": [],
@@ -1173,6 +1255,7 @@ const KANJI = [
         "onyomi": ["ギュウ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 4,
         "radicals": [],
@@ -1188,6 +1271,7 @@ const KANJI = [
             {"word": "男の子", "reading": "おとこのこ", "meaning": "boy"}
         ],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 3,
         "radicals": [],
@@ -1200,6 +1284,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 6,
         "strokes": 3,
         "radicals": [],
@@ -1212,6 +1297,7 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 6,
         "strokes": 2,
         "radicals": [],
@@ -1224,6 +1310,7 @@ const KANJI = [
         "onyomi": ["セキ"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 3,
         "radicals": [],
@@ -1236,6 +1323,7 @@ const KANJI = [
         "onyomi": ["ボク"],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 6,
         "strokes": 2,
         "radicals": [],
@@ -1248,6 +1336,7 @@ const KANJI = [
         "onyomi": ["ギョク"],
         "words": [],
         "genkiChapter": null,
+        "radical": false,
         "displayChapter": 6,
         "strokes": 5,
         "radicals": ["king", "drop"],
@@ -1260,10 +1349,50 @@ const KANJI = [
         "onyomi": [],
         "words": [],
         "genkiChapter": null,
+        "radical": true,
         "displayChapter": 3,
         "strokes": 1,
         "radicals": [],
         "story": "A single drop."
+    },
+    {
+        "name": "open mouth",
+        "entity": "&#x5182;",
+        "kunyomi": [],
+        "onyomi": [],
+        "words": [],
+        "genkiChapter": null,
+        "radical": true,
+        "displayChapter": 3,
+        "strokes": 2,
+        "radicals": [],
+        "story": "A mouth opened so wide the bottom is gone."
+    },
+    {
+        "name": "ra",
+        "entity": "&#x30E9;",
+        "kunyomi": [],
+        "onyomi": [],
+        "words": [],
+        "genkiChapter": null,
+        "radical": true,
+        "displayChapter": 5,
+        "strokes": 2,
+        "radicals": [],
+        "story": "Looks just like katakana ラ (ra)."
+    },
+    {
+        "name": "yen sign",
+        "entity": "&#xA5;",
+        "kunyomi": [],
+        "onyomi": [],
+        "words": [],
+        "genkiChapter": null,
+        "radical": true,
+        "displayChapter": 6,
+        "strokes": 5,
+        "radicals": [],
+        "story": "The ¥ symbol for yen."
     }
 ];
 
@@ -1311,6 +1440,15 @@ const KanjiData = {
             }
         }
         return list;
+    },
+
+    /**
+     * Stroke-order page on kakijun.jp for a real kanji (null for radical-only parts).
+     * kakijun's search redirects straight to the character's page.
+     */
+    strokeOrderUrl(entry) {
+        if (entry.radical) return null;
+        return 'https://kakijun.jp/main/u_kensaku.php?kjonesearchtext=' + encodeURIComponent(this.char(entry));
     },
 
     /** Link to the detail page for an entry. */

@@ -4,7 +4,7 @@
 /** Build a link tile for one kanji / radical. */
 function makeTile(entry, isPart) {
     const a = document.createElement('a');
-    a.className = 'tile' + (isPart ? ' part' : '');
+    a.className = 'tile' + (entry.radical ? ' part' : '');   // dashed = radical only
     a.href = KanjiData.detailUrl(entry);
     a.innerHTML = '<span class="glyph" lang="ja"></span><span class="label"></span>';
     a.querySelector('.glyph').textContent = KanjiData.char(entry);

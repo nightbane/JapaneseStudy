@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 
 function tile(entry) {
     const a = document.createElement('a');
-    a.className = 'tile' + (entry.genkiChapter ? '' : ' part');   // dashed = not a Genki kanji
+    a.className = 'tile' + (entry.radical ? ' part' : '');   // dashed = radical only, not a kanji
     a.href = KanjiData.detailUrl(entry);
     a.innerHTML = '<span class="glyph" lang="ja"></span><span class="label"></span>';
     a.querySelector('.glyph').textContent = KanjiData.char(entry);
@@ -41,8 +41,9 @@ function readings(list) {
 
 function chapterNote(entry) {
     const notes = [];
-    if (entry.genkiChapter) notes.push(`Genki ch. ${entry.genkiChapter}`);
-    else notes.push('Part only (not a Genki kanji)');
+    if (entry.radical) notes.push('Radical only (not a kanji)');
+    else if (entry.genkiChapter) notes.push(`Genki ch. ${entry.genkiChapter}`);
+    else notes.push('Kanji, not learned yet');
     if (entry.displayChapter !== entry.genkiChapter) notes.push(`Used as a part from ch. ${entry.displayChapter}`);
     notes.push(`${entry.strokes} stroke${entry.strokes === 1 ? '' : 's'}`);
     return notes;
@@ -74,6 +75,11 @@ function render() {
 
     $('big').textContent = ch;
     $('name').textContent = entry.name;
+    const strokeUrl = KanjiData.strokeOrderUrl(entry);
+    if (strokeUrl) {
+        $('stroke-link').href = strokeUrl;
+        $('stroke-link').classList.remove('hidden');
+    }
     for (const note of chapterNote(entry)) {
         const span = document.createElement('span');
         span.textContent = note;
