@@ -3,7 +3,12 @@
 Small, mobile-first study tools for learning Japanese alongside the *Genki* textbooks.
 Plain static HTML, CSS and vanilla JavaScript — no build step, no sign-up. Settings are saved in the browser.
 
-**Live site:** [https://japanesestudy.dallan-simper.workers.dev/](https://japanesestudy.dallan-simper.workers.dev/)
+
+
+
+**Live site:** [https://japanesestudy.net/](https://japanesestudy.net/)
+
+Old site: [https://japanesestudy.dallan-simper.workers.dev/](https://japanesestudy.dallan-simper.workers.dev/)
 
 ## Tools
 
