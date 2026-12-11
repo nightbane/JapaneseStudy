@@ -21,6 +21,9 @@
     --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
                "Yu Gothic", "Meiryo", sans-serif;
+    /* Handwriting-style font for showing kanji/kana shapes clearly */
+    --font-kanji: "UD Digi Kyokasho N-R", "UD デジタル 教科書体 N-R", "Klee One",
+                  "Hiragino Mincho ProN", var(--font-jp);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -301,6 +304,50 @@ input[type="text"]:focus {
     background: var(--bad-soft);
 }
 .missed-list .jp { font-size: 1.3rem; margin-right: 0.3rem; }
+
+/* ---------- Kanji tiles (kanji list & detail pages) ---------- */
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+    gap: 0.5rem;
+}
+.tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.4rem 0.2rem 0.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    text-align: center;
+}
+.tile:hover { border-color: var(--accent); }
+.tile .glyph {
+    font-family: var(--font-kanji);
+    font-size: 2.1rem;
+    line-height: 1.15;
+}
+.tile .label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+.tile.part {
+    border-style: dashed;
+    background: transparent;
+}
+.tile .badge {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    font-size: 0.62rem;
+    color: var(--muted);
+}
 
 /* ---------- Tablet / desktop tweaks ---------- */
 

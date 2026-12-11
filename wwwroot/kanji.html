@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c0392b">
+    <title>Kanji by Chapter · Genki Study Tools</title>
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* ----- Page-specific styles for the kanji list ----- */
+        .jump {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--bg);
+            padding: 0.5rem 0;
+            margin-bottom: 0.5rem;
+        }
+        .jump a {
+            display: inline-block;
+            padding: 0.35rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--surface);
+            font-size: 0.9rem;
+        }
+        .jump a:hover { border-color: var(--accent); }
+
+        .chapter { scroll-margin-top: 3.5rem; }
+        .chapter h2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .chapter h2 .count { font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+        .chapter h3 {
+            margin: 1rem 0 0.4rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+        }
+
+        @media (min-width: 700px) {
+            /* On wider screens put the extra parts next to the chapter's kanji */
+            .chapter-body {
+                display: grid;
+                grid-template-columns: 3fr 2fr;
+                gap: 1rem;
+            }
+            .chapter h3 { margin-top: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="home jp" href="index.html" aria-label="Home">元</a>
+        <h1>Kanji by Chapter</h1>
+    </header>
+
+    <main class="page">
+        <p class="muted small" style="margin-top:0">
+            Tap a kanji to see its readings, Genki vocabulary, and the parts it's built from.
+            <b>Extra parts</b> (dashed) aren't taught in that chapter but help you remember
+            the chapter's kanji. A small number shows the chapter where Genki teaches one.
+        </p>
+
+        <nav class="jump chips" id="jump" aria-label="Jump to chapter"></nav>
+
+        <div id="chapters"></div>
+    </main>
+
+    <footer class="site-footer">
+        Kanji order follows Genki. Memory stories and part names are this site's own.
+    </footer>
+
+    <script src="script/site.js"></script>
+    <script src="script/kanji-data.js"></script>
+    <script src="script/kanji.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c0392b">
+    <title>Kanji · Genki Study Tools</title>
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* ----- Page-specific styles for kanji details ----- */
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+        .nav-row a { text-decoration: none; }
+        .nav-row a.disabled { visibility: hidden; }
+        .nav-row .glyph-sm { font-family: var(--font-kanji); font-size: 1.2rem; }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .hero .big {
+            font-family: var(--font-kanji);
+            font-size: clamp(5rem, 26vw, 7.5rem);
+            line-height: 1;
+            flex: 0 0 auto;
+            padding: 0.1em 0.15em;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+        }
+        .hero h2 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-top: 0.4rem;
+        }
+        .meta span {
+            font-size: 0.8rem;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--text);
+        }
+
+        .readings {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 0.3rem 0.9rem;
+            margin: 0;
+        }
+        .readings dt { color: var(--muted); font-size: 0.9rem; padding-top: 0.15rem; }
+        .readings dd { margin: 0; font-family: var(--font-jp); font-size: 1.15rem; }
+        .readings dd .r + .r::before { content: "、"; color: var(--muted); }
+        .okuri { color: var(--muted); }
+
+        .story { margin: 0; font-size: 1.05rem; }
+
+        .words { list-style: none; margin: 0; padding: 0; }
+        .words li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0 0.6rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .words li:last-child { border-bottom: none; }
+        .words .w { font-family: var(--font-jp); font-size: 1.25rem; }
+        .words .rd { font-family: var(--font-jp); color: var(--muted); }
+        .words .m { flex-basis: 100%; font-size: 0.95rem; }
+        @media (min-width: 500px) { .words .m { flex-basis: auto; margin-left: auto; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="home jp" href="index.html" aria-label="Home">元</a>
+        <h1>Kanji</h1>
+    </header>
+
+    <main class="page">
+        <div class="nav-row">
+            <a id="prev-link" href="#">‹ <span class="glyph-sm"></span></a>
+            <a href="kanji.html" id="list-link">All kanji</a>
+            <a id="next-link" href="#"><span class="glyph-sm"></span> ›</a>
+        </div>
+
+        <div id="not-found" class="card hidden">
+            <h2>Kanji not found</h2>
+            <p>That kanji isn't in the list yet. <a href="kanji.html">See all kanji</a>.</p>
+        </div>
+
+        <div id="detail" class="hidden">
+            <section class="card hero">
+                <div class="big" id="big" lang="ja"></div>
+                <div>
+                    <h2 id="name"></h2>
+                    <div class="meta" id="meta"></div>
+                </div>
+            </section>
+
+            <section class="card" id="readings-card">
+                <h2>Readings</h2>
+                <dl class="readings">
+                    <dt>On'yomi</dt><dd id="onyomi"></dd>
+                    <dt>Kun'yomi</dt><dd id="kunyomi"></dd>
+                </dl>
+            </section>
+
+            <section class="card">
+                <h2>Parts</h2>
+                <div class="tile-grid" id="radicals"></div>
+                <p class="muted small hidden" id="no-radicals" style="margin:0">
+                    This is a basic building block. It isn't broken into smaller parts here.
+                </p>
+            </section>
+
+            <section class="card" id="story-card">
+                <h2>Memory story</h2>
+                <p class="story" id="story"></p>
+            </section>
+
+            <section class="card" id="words-card">
+                <h2>Genki words</h2>
+                <ul class="words" id="words"></ul>
+            </section>
+
+            <section class="card" id="used-card">
+                <h2>Used as a part in</h2>
+                <div class="tile-grid" id="used-in"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        Kanji order follows Genki. Memory stories and part names are this site's own.
+    </footer>
+
+    <script src="script/site.js"></script>
+    <script src="script/kanji-data.js"></script>
+    <script src="script/kanjidetail.js"></script>
+</body>
+</html>
