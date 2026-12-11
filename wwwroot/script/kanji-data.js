@@ -1131,7 +1131,7 @@ const KANJI = [
     },
     {
         "name": "mu",
-        "entity": "&#12512;",
+        "entity": "&#x30E0;",
         "kunyomi": [],
         "onyomi": [],
         "words": [],
