@@ -60,11 +60,16 @@
         .flashcard .typed .kana { color: var(--bad); }
         .flashcard .typed .answer { font-weight: 400; font-size: 1.1rem; color: var(--bad); }
 
+        /* Always exactly one line tall, so the buttons below never move */
         .feedback {
-            min-height: 1.5rem;
+            height: 1.5rem;
+            line-height: 1.5rem;
             text-align: center;
             margin: -0.25rem 0 0.75rem;
             font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         #answer-form input { margin-bottom: 0.6rem; }
@@ -85,13 +90,20 @@
         }
         body.keyboard-open .status-bar { margin-bottom: 0.3rem; }
         body.keyboard-open .progress { margin-bottom: 0.5rem; }
+        /* Fixed height (one big kana line + one answer line), the same before and
+           after checking, so the Check / Next button doesn't jump. */
+        body.keyboard-open {
+            --kb-kana: clamp(2.5rem, calc(var(--vvh, 400px) * 0.2), 8rem);
+        }
         body.keyboard-open .flashcard {
             min-height: 0;
+            height: calc(var(--kb-kana) * 1.1 + 2rem + 0.8rem + 2px);
             padding: 0.4rem 1rem;
             margin-bottom: 0.5rem;
+            overflow: hidden;
         }
         body.keyboard-open .flashcard .kana {
-            font-size: clamp(2.5rem, calc(var(--vvh, 400px) * 0.2), 8rem);
+            font-size: var(--kb-kana);
         }
         body.keyboard-open .flashcard.compare .kana {
             font-size: clamp(2.5rem, min(calc(var(--vvh, 400px) * 0.2), 22vw), 6.5rem);
@@ -100,10 +112,12 @@
             font-size: clamp(2rem, min(calc(var(--vvh, 400px) * 0.2), 14vw), 5rem);
         }
         body.keyboard-open .flashcard .answer {
-            min-height: 1.8rem;
+            height: 2rem;
+            min-height: 0;
+            line-height: 2rem;
             font-size: 1.3rem;
         }
-        body.keyboard-open .feedback { margin: 0 0 0.4rem; min-height: 1.3rem; }
+        body.keyboard-open .feedback { margin: 0 0 0.4rem; }
         body.keyboard-open #answer-form input { margin-bottom: 0.4rem; padding: 0.5rem 0.9rem; }
 
     </style>

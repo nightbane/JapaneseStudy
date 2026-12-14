@@ -152,7 +152,7 @@ function onSubmitAnswer(event) {
         const typed = kanaForRomaji(guess, card.script);
         if (typed && typed.kana !== card.kana) {
             showTypedKana(typed, card);
-            $('feedback').textContent = `That's ${typed.kana} (${typed.romaji}), not ${card.kana}. It'll come back soon.`;
+            $('feedback').textContent = `That's ${typed.kana} (${typed.romaji}), not ${card.kana}.`;
         } else {
             $('feedback').textContent = `You typed “${input.value.trim()}”. It'll come back soon.`;
         }
