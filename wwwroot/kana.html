@@ -42,6 +42,24 @@
         .flashcard.wrong .answer { color: var(--bad); }
         .flashcard.tappable { cursor: pointer; }
 
+        /* Correct kana and the kana you typed, side by side */
+        .kana-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+        .kana-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .flashcard.compare .kana { font-size: clamp(3.5rem, 22vw, 6.5rem); }
+        .flashcard.compare.long .kana { font-size: clamp(2.5rem, 14vw, 5rem); }
+        .flashcard.compare .kana-col:first-child .answer { color: var(--text); }
+        .flashcard .typed .kana { color: var(--bad); }
+        .flashcard .typed .answer { font-weight: 400; font-size: 1.1rem; color: var(--bad); }
+
         .feedback {
             min-height: 1.5rem;
             text-align: center;
@@ -74,6 +92,12 @@
         }
         body.keyboard-open .flashcard .kana {
             font-size: clamp(2.5rem, calc(var(--vvh, 400px) * 0.2), 8rem);
+        }
+        body.keyboard-open .flashcard.compare .kana {
+            font-size: clamp(2.5rem, min(calc(var(--vvh, 400px) * 0.2), 22vw), 6.5rem);
+        }
+        body.keyboard-open .flashcard.compare.long .kana {
+            font-size: clamp(2rem, min(calc(var(--vvh, 400px) * 0.2), 14vw), 5rem);
         }
         body.keyboard-open .flashcard .answer {
             min-height: 1.8rem;
@@ -167,8 +191,17 @@
 
             <div class="card flashcard" id="flashcard">
                 <span class="script-label" id="script-label"></span>
-                <div class="kana" id="kana" lang="ja"></div>
-                <div class="answer" id="answer"></div>
+                <div class="kana-row">
+                    <div class="kana-col">
+                        <div class="kana" id="kana" lang="ja"></div>
+                        <div class="answer" id="answer"></div>
+                    </div>
+                    <!-- Shown when the answer typed is a different, real kana -->
+                    <div class="kana-col typed hidden" id="typed-col">
+                        <div class="kana" id="typed-kana" lang="ja"></div>
+                        <div class="answer" id="typed-label"></div>
+                    </div>
+                </div>
             </div>
             <div class="feedback muted" id="feedback"></div>
 

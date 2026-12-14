@@ -79,7 +79,8 @@ function showCard() {
     $('script-label').textContent = settings.script === 'both' ? card.script : '';
     $('answer').textContent = '';
     $('feedback').textContent = '';
-    $('flashcard').classList.remove('correct', 'wrong');
+    $('flashcard').classList.remove('correct', 'wrong', 'compare', 'long');
+    $('typed-col').classList.add('hidden');
 
     $('count-label').textContent = `${drill.pos + 1} / ${drill.queue.length}`;
     $('score-label').textContent = `✓ ${drill.correct}`;
@@ -145,11 +146,44 @@ function onSubmitAnswer(event) {
     const card = currentCard();
     const isRight = card.romaji.includes(guess);
     grade(isRight);
-    $('feedback').textContent = isRight ? 'Correct!' : `You typed “${input.value.trim()}”. It'll come back soon.`;
+    if (isRight) {
+        $('feedback').textContent = 'Correct!';
+    } else {
+        const typed = kanaForRomaji(guess, card.script);
+        if (typed && typed.kana !== card.kana) {
+            showTypedKana(typed, card);
+            $('feedback').textContent = `That's ${typed.kana} (${typed.romaji}), not ${card.kana}. It'll come back soon.`;
+        } else {
+            $('feedback').textContent = `You typed “${input.value.trim()}”. It'll come back soon.`;
+        }
+    }
     input.readOnly = true;
     $('check-btn').textContent = 'Next →';
     $('dunno-btn').disabled = true;
     input.focus({ preventScroll: true });      // keep the phone keyboard up
+}
+
+/**
+ * Find the kana (in the card's script) whose reading is `romaji`, searching
+ * every row, not just the ones selected. Returns { kana, romaji } or null.
+ */
+function kanaForRomaji(romaji, script) {
+    for (const group of KANA_GROUPS) {
+        for (const [hira, kata, ...readings] of group.items) {
+            const kana = script === 'hiragana' ? hira : kata;
+            if (kana && readings.includes(romaji)) return { kana, romaji: readings[0] };
+        }
+    }
+    return null;
+}
+
+/** Show the kana the user typed next to the correct one. */
+function showTypedKana(typed, card) {
+    $('typed-kana').textContent = typed.kana;
+    $('typed-label').textContent = `you typed ${typed.romaji}`;
+    $('typed-col').classList.remove('hidden');
+    $('flashcard').classList.add('compare');
+    $('flashcard').classList.toggle('long', typed.kana.length > 1 || card.kana.length > 1);
 }
 
 function onDontKnow() {
